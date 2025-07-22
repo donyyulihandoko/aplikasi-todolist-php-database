@@ -3,19 +3,17 @@
 require_once __DIR__ . "/../Entity/TodoList.php";
 require_once __DIR__ . "/../Repository/TodolistRepository.php";
 require_once __DIR__ . "/../Service/TodoListService.php";
+require_once __DIR__ . "/../Config/Database.php";
 
+use Config\Database;
 use Entity\Todolist;
 use Repository\TodolistRepositoryImpl;
 use Service\TodolistServiceImpl;
 
 function testShowTodolist()
 {
-    $todolistRepository = new TodolistRepositoryImpl();
-    $todolistRepository->todolist[1] = new Todolist('Belajar PHP Dasar');
-    $todolistRepository->todolist[2] = new Todolist('Belajar PHP Dasar');
-    $todolistRepository->todolist[3] = new Todolist('Belajar PHP Dasar');
-    $todolistRepository->todolist[4] = new Todolist('Belajar PHP Dasar');
-
+    $connection = Database::getConnection();
+    $todolistRepository = new TodolistRepositoryImpl($connection);
     $todolistService = new TodolistServiceImpl($todolistRepository);
     $todolistService->showTodolist();
 }
@@ -24,36 +22,31 @@ function testShowTodolist()
 
 function testAddTodolist()
 {
-    $todolistRepository = new TodolistRepositoryImpl();
+    $connection = Database::getConnection();
+    $todolistRepository = new TodolistRepositoryImpl($connection);
     $todolistService = new TodolistServiceImpl($todolistRepository);
 
     $todolistService->addTodolist("Belajar PHP OOP");
     $todolistService->addTodolist("Belajar PHP Database");
     $todolistService->addTodolist("Belajar PHP Web");
-    testShowTodolist();
+
+    // testShowTodolist();
 }
+
+// testAddTodolist();
 
 function testRemoveTodolist()
 {
-    $todolistRepository = new TodolistRepositoryImpl();
+    $connection = Database::getConnection();
+    $todolistRepository = new TodolistRepositoryImpl($connection);
     $todolistService = new TodolistServiceImpl($todolistRepository);
-
-    $todolistService->addTodolist("Belajar PHP OOP");
-    $todolistService->addTodolist("Belajar PHP Database");
-    $todolistService->addTodolist("Belajar PHP Web");
-    $todolistService->addTodolist("Belajar PHP Unit Test");
-
-
-    $todolistService->showTodolist();
-
-    $todolistService->removeTodolist(1);
-    $todolistService->showTodolist();
-
-    $todolistService->removeTodolist(9);
-    $todolistService->showTodolist();
-
+    $todolistService->removeTodolist(5);
+    $todolistService->removeTodolist(4);
+    $todolistService->removeTodolist(3);
     $todolistService->removeTodolist(2);
-    $todolistService->showTodolist();
+    $todolistService->removeTodolist(1);
 }
 
-testRemoveTodolist();
+// testRemoveTodolist();
+// testAddTodolist();
+testShowTodolist();

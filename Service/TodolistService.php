@@ -31,8 +31,8 @@ namespace Service {
 
             $todolist = $this->todolistRepository->findAll();
 
-            foreach ($todolist as $number => $value) {
-                echo "$number. " . $value->getTodo() . PHP_EOL;
+            foreach ($todolist as  $value) {
+                echo $value->getId() . ". " . $value->getTodo() . PHP_EOL;
             }
         }
 
